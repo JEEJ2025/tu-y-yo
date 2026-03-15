@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tú & Yo — 100 Días</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d0608;
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', serif;
+    color: #f5e6e8;
+    overflow-x: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: twinkle var(--dur) ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px 60px;
+    gap: 48px;
+  }
+
+  .header {
+    text-align: center;
+    animation: fadeDown 1.2s ease forwards;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #c9849a;
+    text-transform: lowercase;
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 8vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fce8ee;
+    letter-spacing: -1px;
+  }
+
+  .title .accent {
+    font-style: italic;
+    color: #e8839e;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #9a7080;
+  }
+
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 8px 20px;
+    border: 0.5px solid #5a2d3a;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #c9849a;
+    font-style: italic;
+  }
+
+  .heart-sep {
+    color: #e8839e;
+    font-size: 10px;
+  }
+
+  .days-together {
+    text-align: center;
+    animation: fadeUp 1.4s ease 0.3s both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .days-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9a7080;
+    margin-bottom: 8px;
+  }
+
+  .days-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 20vw, 160px);
+    font-weight: 700;
+    line-height: 0.9;
+    color: #fce8ee;
+    position: relative;
+    display: inline-block;
+  }
+
+  .days-number::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9849a, transparent);
+  }
+
+  .days-unit {
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #c9849a;
+    font-style: italic;
+    margin-top: 16px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp 1.4s ease 0.5s both;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, #5a2d3a);
+  }
+
+  .divider-line.right {
+    background: linear-gradient(to left, transparent, #5a2d3a);
+  }
+
+  .divider-heart {
+    font-size: 18px;
+    color: #e8839e;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  .countdown-section {
+    text-align: center;
+    animation: fadeUp 1.4s ease 0.6s both;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .countdown-label {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9a7080;
+    margin-bottom: 24px;
+  }
+
+  .countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 400px) {
+    .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .countdown-unit {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid #3a1a24;
+    border-radius: 12px;
+    padding: 20px 8px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .countdown-unit::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9849a40, transparent);
+  }
+
+  .countdown-value {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 52px);
+    font-weight: 700;
+    color: #fce8ee;
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-name {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9a7080;
+    margin-top: 8px;
+    display: block;
+    font-style: italic;
+  }
+
+  .progress-section {
+    width: 100%;
+    max-width: 480px;
+    animation: fadeUp 1.4s ease 0.8s both;
+    text-align: center;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #9a7080;
+    text-transform: uppercase;
+  }
+
+  .progress-percent {
+    color: #c9849a;
+    font-style: italic;
+  }
+
+  .progress-bar-bg {
+    height: 3px;
+    background: #2a1020;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, #c9849a, #e8839e);
+    border-radius: 4px;
+    transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .progress-milestones {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #5a3545;
+    font-style: italic;
+  }
+
+  .milestone.active { color: #c9849a; }
+
+  .celebration-section {
+    text-align: center;
+    animation: fadeUp 1.4s ease 1s both;
+    border: 0.5px solid #3a1a24;
+    border-radius: 16px;
+    padding: 28px 32px;
+    background: rgba(255,255,255,0.02);
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+  }
+
+  .celebration-section::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20%; right: 20%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9849a, transparent);
+  }
+
+  .celebration-date-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9a7080;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .celebration-date {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    color: #fce8ee;
+    font-style: italic;
+  }
+
+  .celebration-tagline {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #9a7080;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    font-size: 14px;
+    animation: petalFall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes petalFall {
+    0% { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+  <div class="header">
+    <div class="eyebrow">nuestra historia</div>
+    <h1 class="title">Tú & <span class="accent">Yo</span></h1>
+    <p class="subtitle">Desde el primer sí, hasta los cien momentos</p>
+    <div class="date-badge">
+      <span>14 de febrero, 2026</span>
+      <span class="heart-sep">♥</span>
+      <span>el día que todo comenzó</span>
+    </div>
+  </div>
+
+  <div class="days-together">
+    <div class="days-label">llevamos juntos</div>
+    <div class="days-number" id="daysTogether">0</div>
+    <div class="days-unit">días de amor</div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-heart">♥</div>
+    <div class="divider-line right"></div>
+  </div>
+
+  <div class="countdown-section">
+    <div class="countdown-label">faltan para los 100 días</div>
+    <div class="countdown-grid">
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cDays">--</span>
+        <span class="countdown-name">días</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cHours">--</span>
+        <span class="countdown-name">horas</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cMins">--</span>
+        <span class="countdown-name">minutos</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="countdown-value" id="cSecs">--</span>
+        <span class="countdown-name">segundos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-info">
+      <span>día 1</span>
+      <span class="progress-percent" id="progressPct">0%</span>
+      <span>día 100</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+    </div>
+    <div class="progress-milestones">
+      <span class="milestone active">inicio ♥</span>
+      <span class="milestone" id="m25">25 días</span>
+      <span class="milestone" id="m50">50 días</span>
+      <span class="milestone" id="m75">75 días</span>
+      <span class="milestone" id="m100">¡100! ✨</span>
+    </div>
+  </div>
+
+  <div class="celebration-section">
+    <div class="celebration-date-label">nuestra celebración especial</div>
+    <div class="celebration-date">25 de mayo, 2026</div>
+    <div class="celebration-tagline">
+      Porque los 100 días juntos merecen<br>
+      ser celebrados de manera extraordinaria.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Estrellas
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*100}%;
+      width: ${sz}px;
+      height: ${sz}px;
+      --dur: ${2 + Math.random()*4}s;
+      animation-delay: ${Math.random()*5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // Pétalos
+  const petalChars = ['✿', '❀', '✾', '❁'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalChars[Math.floor(Math.random()*petalChars.length)];
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      color: #c9849a${Math.floor(Math.random()*60+40).toString(16)};
+      animation-duration: ${8 + Math.random()*12}s;
+      animation-delay: ${Math.random()*15}s;
+      font-size: ${10 + Math.random()*8}px;
+    `;
+    document.body.appendChild(p);
+  }
+
+  function update() {
+    const start = new Date('2026-02-14T00:00:00');
+    const celebration = new Date('2026-05-25T00:00:00');
+    const now = new Date();
+
+    const msTogether = now - start;
+    const daysTogether = Math.max(0, Math.floor(msTogether / 86400000));
+    document.getElementById('daysTogether').textContent = daysTogether;
+
+    const msLeft = celebration - now;
+    if (msLeft > 0) {
+      const totalSecs = Math.floor(msLeft / 1000);
+      const d = Math.floor(totalSecs / 86400);
+      const h = Math.floor((totalSecs % 86400) / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+      document.getElementById('cDays').textContent = String(d).padStart(2,'0');
+      document.getElementById('cHours').textContent = String(h).padStart(2,'0');
+      document.getElementById('cMins').textContent = String(m).padStart(2,'0');
+      document.getElementById('cSecs').textContent = String(s).padStart(2,'0');
+    } else {
+      ['cDays','cHours','cMins','cSecs'].forEach(id => {
+        document.getElementById(id).textContent = '00';
+      });
+      document.querySelector('.countdown-label').textContent = '¡Ya llegaron los 100 días! 🎉';
+    }
+
+    const pct = Math.min(100, (daysTogether / 100) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = Math.round(pct) + '%';
+
+    if (daysTogether >= 25) document.getElementById('m25').classList.add('active');
+    if (daysTogether >= 50) document.getElementById('m50').classList.add('active');
+    if (daysTogether >= 75) document.getElementById('m75').classList.add('active');
+    if (daysTogether >= 100) document.getElementById('m100').classList.add('active');
+  }
+
+  update();
+  setInterval(update, 1000);
+
+  setTimeout(() => {
+    const start = new Date('2026-02-14T00:00:00');
+    const now = new Date();
+    const days = Math.floor((now - start) / 86400000);
+    const pct = Math.min(100, (days / 100) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+  }, 200);
+</script>
+</body>
+</html>
